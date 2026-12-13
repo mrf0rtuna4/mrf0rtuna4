@@ -81,26 +81,6 @@ jobs:
           if-no-files-found: error
 
 
-  translate:
-    name: Generate translations
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: mrf0rtuna4/Git-Markdown-AutoTranslator@v2.3.1
-        with:
-          LANGS: "ru,ar,uk,it,ja"
-          FILES: "README.md"
-          DEBUG: "True"
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: translations
-          path: dist
-          if-no-files-found: error
-
-
   commit:
     name: Commit generated files
     runs-on: ubuntu-latest
@@ -109,7 +89,6 @@ jobs:
       - summary
       - streak
       - stats
-      - translate
 
     steps:
       - uses: actions/checkout@v4
@@ -134,11 +113,6 @@ jobs:
 
           if [ -f ".tmp/artifacts/stats/stats.svg" ]; then
             cp .tmp/artifacts/stats/stats.svg profile/generated/
-          fi
-
-          if [ -d ".tmp/artifacts/translations" ]; then
-            mkdir -p profile/generated/translations
-            cp -R .tmp/artifacts/translations/* profile/generated/translations/
           fi
 
           rm -rf .tmp
